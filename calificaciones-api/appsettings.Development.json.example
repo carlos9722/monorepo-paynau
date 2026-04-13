@@ -1,0 +1,14 @@
+{
+  // Plantilla de referencia: el repo incluye appsettings.Development.json con valores de ejemplo.
+  // Si partes de cero o en otro equipo, puedes copiar este archivo y ajustar la contraseña de MySQL.
+  // PowerShell: Copy-Item appsettings.Development.json.example appsettings.Development.json
+  "ConnectionStrings": {
+    "Default": "Server=127.0.0.1;Port=3306;Database=alumnos_db;User Id=root;Password=rootsecret;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+@base = http://localhost:5049
+@token = reemplazar_tras_login
+
+### Login demo
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "demo",
+  "password": "demo"
+}
+
+### Catálogos (grados + alumnos activos) para inscripciones
+GET {{base}}/api/alumnos-grado/catalogos
+Authorization: Bearer {{token}}
+
+### Listar inscripciones alumno–grado
+GET {{base}}/api/alumnos-grado
+Authorization: Bearer {{token}}
+
+### Inscribir o actualizar alumno en grado (solo alumnos activos)
+POST {{base}}/api/alumnos-grado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAlumno": "ALU-001",
+  "idGrado": 1,
+  "activo": true
+}
+
+### Eliminar inscripción por id (Id de fila Alumno_Grados)
+DELETE {{base}}/api/alumnos-grado/1
+Authorization: Bearer {{token}}
+
+### Retícula: id alumno + mes (grado según inscripción activa)
+GET {{base}}/api/calificaciones/reticula?idAlumno=ALU-001&mes=4
+Authorization: Bearer {{token}}
+
+### Upsert calificación (sin idGrado en body)
+PUT {{base}}/api/calificaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAlumno": "ALU-001",
+  "idMateria": 1,
+  "mes": 4,
+  "calificacion": 8.5
+}

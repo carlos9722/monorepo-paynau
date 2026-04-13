@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.idea/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Overrides solo en tu máquina (opcional; no subir secretos reales)
+appsettings.Local.json
+
+# Si en el futuro usas variables en archivo .env
+.env
+.env.local
+.env.*.local
